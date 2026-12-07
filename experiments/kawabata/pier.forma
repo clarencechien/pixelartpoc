@@ -1,0 +1,15 @@
+units("m")
+segments = 14
+radius = 2.02
+rise = 1.87
+spring = 4.68
+crown_top = 7.44
+depth = 2.64
+def point(i) = (radius*cos(pi*i/segments), spring+rise*sin(pi*i/segments))
+profile = [point(0), point(1), point(2), point(3), point(4), point(5), point(6), point(7), point(8), point(9), point(10), point(11), point(12), point(13), point(14), (-radius,crown_top), (radius,crown_top)]
+web = extrude2d(profile,-depth/2,depth/2) | rot(90,0,0) | mat("web", color=(0.71,0.71,0.63))
+foot = box(7.8,3.85,0.7) | move(0,0,0.5) | mat("foot",color=(0.56,0.59,0.55))
+column_l = box(1.55,2.8,5.45) | move(-2.03,0,3.505) | mat("column",color=(0.68,0.69,0.59))
+column_r = inst(column_l,at=(4.06,0,0))
+cap = box(6.45,3.12,0.38) | move(0,0,7.27) | mat("cap",color=(0.75,0.75,0.67))
+section(web,6.0)
